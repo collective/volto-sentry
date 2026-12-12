@@ -2,9 +2,10 @@ import * as Sentry from '@sentry/node';
 import * as SentryIntegrations from '@sentry/integrations';
 
 import initSentry from './sentry';
+import { withTracing } from './tracing';
 
 export default function apply() {
-  initSentry({ Sentry, SentryIntegrations });
+  initSentry({ Sentry, SentryIntegrations }, withTracing);
 
   // Enhanced error handling for SSR
   if (process.env.RAZZLE_SENTRY_DSN || __SENTRY__?.SENTRY_DSN) {

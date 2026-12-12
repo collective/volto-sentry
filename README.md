@@ -23,6 +23,23 @@ If these environment variables are configured, when the app is built or starts l
 The source code and source maps will be uploaded to Sentry, too.
 After starting the application, if an error occurs, the errors will be sent to Sentry, and will be linked to the specified release.
 
+## Performance monitoring
+
+Set `RAZZLE_SENTRY_TRACES_SAMPLE_RATE` when Volto starts to the share of requests to trace, from 0 to 1.
+Without it (or `tracesSampleRate` or `tracesSampler` in the Sentry options) tracing is off.
+
+  * Each request to the Volto server is a transaction, named after its path, with the requests to the Plone API as
+    spans. Errors during the request are part of the same trace.
+  * The requests to the Plone API carry the `sentry-trace` and `baggage` headers. With
+    [collective.sentry](https://github.com/collective/collective.sentry) 2 in the backend, Plone continues the trace.
+    Volto then decides which of these requests are sampled, not the sample rate of the backend.
+  * Other hosts do not get these headers. Set `tracePropagationTargets` in the Sentry options to change that.
+  * A `sentry-trace` header of a visitor is not followed, as it could force tracing whatever the sample rate.
+  * The health check `/ok` is not traced. Requests of the browser are not traced either.
+
+The Sentry SDK never traces requests to the host of the DSN, whatever the port: when you try this on one machine, use
+different host names for Sentry and Plone, such as `localhost` and `127.0.0.1`.
+
 ## Upgrade
 
 ### 2.0.0
