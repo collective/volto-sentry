@@ -2,7 +2,7 @@ import config from '@plone/volto/registry';
 
 const reserved_option_names = ['tags', 'extras'];
 
-const initSentry = (libraries) => {
+const initSentry = (libraries, prepareOptions = (options) => options) => {
   const { Sentry } = libraries;
   const { settings } = config;
   let sentry_config = __SENTRY__;
@@ -78,7 +78,7 @@ const initSentry = (libraries) => {
         }
       });
     }
-    Sentry.init(sentry_options);
+    Sentry.init(prepareOptions(sentry_options));
     if (sentry_options?.tags) {
       Sentry.setTags(sentry_options.tags);
     }

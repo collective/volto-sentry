@@ -29,9 +29,9 @@
   "addons": [],
   "theme": "",
   "dependencies": {
-    "@sentry/browser": "7.15.0",
-    "@sentry/integrations": "7.15.0",
-    "@sentry/node": "7.15.0",
+    "@sentry/browser": "7.120.4",
+    "@sentry/integrations": "7.120.4",
+    "@sentry/node": "7.120.4",
     "@sentry/webpack-plugin": "1.19.1"
   },
   "peerDependencies": {

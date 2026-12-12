@@ -73,6 +73,10 @@ const applyConfig = (config) => {
   ];
 
   if (__SERVER__) {
+    config.settings.expressMiddleware = [
+      require('./tracing').tracingMiddleware,
+      ...(config.settings.expressMiddleware || []),
+    ];
     initServerSentry(require('./server').default);
   }
 
